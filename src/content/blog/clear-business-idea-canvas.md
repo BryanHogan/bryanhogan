@@ -290,7 +290,7 @@ The 10 blocks of the Clear Business Idea Canvas:
 
 </details>
 
-***
+---
 
 Some videos you might also be interested in if you found this blog post interesting (these videos are not made by me):
 
