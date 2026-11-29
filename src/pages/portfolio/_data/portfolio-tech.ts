@@ -251,8 +251,8 @@ export const techGroups: TechGroup[] = [
                 usage: `I run Hermes Agent, a self-hosted, self-managing AI assistant, on my own VPS. It's part of a social media automation pipeline I use, together with <a href="#" data-select-tech="n8n">n8n</a>, NocoDB and Postiz. I interact with Hermes Agent directly through the desktop app with an SSH gateway, or through Telegram.`,
             },
             {
-                name: "PyTorch",
-                usage: `In a Code & Context course I used PyTorch to build an ${link.letterAi}.`,
+                name: "TensorFlow",
+                usage: `In a Code & Context course I used TensorFlow to build an ${link.letterAi}.`,
             },
         ],
     },
@@ -367,7 +367,7 @@ export const techGroups: TechGroup[] = [
             },
             {
                 name: "Python",
-                usage: `I use Python for automations on my PC. At Digital Solution Group I sometimes used it for tasks like working with large translation files. In a Code & Context course I used it with PyTorch to build an ${link.letterAi} (built before AI coding / ChatGPT came out).`,
+                usage: `I use Python for automations on my PC. At Digital Solution Group I sometimes used it for tasks like working with large translation files. In a Code & Context course I used it with TensorFlow to build an ${link.letterAi} (built before AI coding / ChatGPT came out).`,
             },
             {
                 name: "SQL",
