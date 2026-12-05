@@ -25,6 +25,9 @@ interface Props {
 }
 const { post } = Astro.props;
 
+const feedbackUrl = new URL("https://forms.bryanhogan.com/b8qx");
+feedbackUrl.searchParams.set("source", "bryanhogan.com" + Astro.url.pathname);
+
 const allPosts: CollectionEntry<"blog">[] = (await getCollection("blog")).sort(
     (a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime(),
 );
@@ -158,7 +161,7 @@ const lastUpdate = await (post.data.lastUpdate || getLastModifiedDate(`src/conte
                         <p>If my writing helped you, consider <a href="https://github.com/sponsors/BryanHogan" target="_blank">supporting me as a GitHub sponsor</a>.</p>
                     </DescriptionListItem>
                     <DescriptionListItem label="Feedback">
-                        <p>I'm always looking for feedback. Contact <a href="/socials">my socials</a> or <a href="https://forms.bryanhogan.com/b8qx" target="_blank">give feedback on my forms page</a>.</p>
+                        <p><a href={feedbackUrl.href}>Give feedback on this post</a> or <a href="/socials">reach out on social media</a>.</p>
                     </DescriptionListItem>
                     <DescriptionListItem label="Newsletter">
                         <p>Once a month I write about what I've been up to, what I built, and cool things I came across.</p>
