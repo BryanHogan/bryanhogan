@@ -16,27 +16,15 @@ const socialLinks = [
     { name: "RSS", href: "/rss.xml", icon: "rss" as const },
 ];
 
-const linkGroups = [
-    {
-        id: "footer-group-content",
-        label: "Content",
-        links: [
-            { label: "Blog", href: "/blog" },
-            { label: "Projects", href: "/projects" },
-            { label: "Ideas", href: "/ideas" },
-        ],
-    },
-    {
-        id: "footer-group-me",
-        label: "Me",
-        links: [
-            { label: "About", href: "/about" },
-            { label: "Now", href: "/now" },
-            { label: "Portfolio", href: "/portfolio" },
-            { label: "Socials", href: "/socials" },
-            { label: "Follow", href: "/follow" },
-        ],
-    },
+const pageLinks = [
+    { label: "Blog", href: "/blog" },
+    { label: "Projects", href: "/projects" },
+    { label: "Ideas", href: "/ideas" },
+    { label: "Portfolio", href: "/portfolio" },
+    { label: "About", href: "/about" },
+    { label: "Now", href: "/now" },
+    { label: "Socials", href: "/socials" },
+    { label: "Follow", href: "/follow" },
 ];
 
 const utilityLinks = [
@@ -82,18 +70,13 @@ const utilityLinks = [
                 )}
             </div>
 
-            <div class="footer-link-groups">
-                {linkGroups.map((group) => (
-                    <nav class="footer-link-group" aria-labelledby={group.id}>
-                        <h2 id={group.id}>{group.label}</h2>
-                        <ul role="list">
-                            {group.links.map((link) => (
-                                <li><a href={link.href}>{link.label}</a></li>
-                            ))}
-                        </ul>
-                    </nav>
-                ))}
-            </div>
+            <nav class="footer-page-navigation" aria-label="Footer page navigation">
+                <ul role="list">
+                    {pageLinks.map((link) => (
+                        <li><a href={link.href}>{link.label}</a></li>
+                    ))}
+                </ul>
+            </nav>
         </div>
 
         <div class="footer-utility">
@@ -144,16 +127,11 @@ const utilityLinks = [
         text-align: center;
     }
 
-    .footer-link-groups {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
-        gap: var(--space-l);
-    }
-
-    .footer-brand-container,
-    .footer-link-groups,
-    .footer-link-group {
-        min-width: 0;
+    .footer-page-navigation ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-s) var(--space-m);
     }
 
     .footer-brand-link {
@@ -214,20 +192,6 @@ const utilityLinks = [
         background-color: var(--color-neutral-700);
     }
 
-    /* Size and weight of the end-of-post box headings (MdBlogLayout), in the footer's muted colour.
-       Footer hierarchy comes from size and weight only; everything shares --color-neutral-300. */
-    .footer-link-group h2 {
-        color: var(--color-neutral-300);
-        font-size: var(--font-size-base);
-        font-weight: var(--font-weight-semi-bold);
-    }
-
-    .footer-link-group ul {
-        display: grid;
-        gap: var(--space-xs);
-        margin-top: var(--space-s);
-    }
-
     .footer-utility {
         display: flex;
         flex-direction: column;
@@ -255,13 +219,13 @@ const utilityLinks = [
     @media (min-width: 48rem) {
         .footer-grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
+            /* First row of links sits on the same line as the name */
+            align-items: baseline;
             text-align: left;
         }
 
-        .footer-link-group h2 {
-            display: flex;
-            min-height: 2rem;
-            align-items: center;
+        .footer-page-navigation ul {
+            justify-content: flex-end;
         }
 
         .footer-brand-description {
