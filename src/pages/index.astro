@@ -28,14 +28,18 @@ const featuredBlogPosts = featuredPosts
 	<section class="intro-section-container padding-top-l padding-bottom-2xl">
 		<div class="hero">
 			<div class="intro-container">
-				<h1>Hi, I'm<br />Bryan Hogan.</h1>
-				<p>I build useful digital experiences. Combining design and development.</p>
-				<p> Creator of <a href="https://dailyselftrack.com/">DailySelfTrack</a>, <a href="https://starter.bryanhogan.com/">StarStarter for Astro</a> and <a href="/projects">more</a>.</p>
+				<h1>Hi, I'm Bryan&nbsp;Hogan.</h1>
+				<p class="intro-lead"><span>I build useful digital experiences.</span> <span>Combining design and development.</span></p>
 				<div class="intro-button-navigation">
 					<Button href="/blog" variant="gradient" size="large">Blog</Button>
 					<Button href="/follow" size="large">Follow</Button>
 					<Button href="/projects" size="large">Projects</Button>
 				</div>
+				<ul class="intro-details" role="list">
+					<li>Creator of <a href="https://dailyselftrack.com/">DailySelfTrack</a>, <a href="https://starter.bryanhogan.com/">StarStarter for Astro</a> and <a href="/projects">more</a>.</li>
+					<li>Looking for <a href="/portfolio">full-time work</a>.</li>
+					<li>Available for <a href="https://work.bryanhogan.com/">freelance projects</a>.</li>
+				</ul>
 			</div>
 			<Image
 				class="image"
@@ -139,12 +143,18 @@ const featuredBlogPosts = featuredPosts
 	.intro-container {
 		margin-inline: auto;
 		max-width: max-content;
-		& > h1 {
-			margin-block-end: var(--space-s);
+	}
+	.intro-lead {
+		margin-block-start: var(--space-m);
+		/* One sentence per line */
+		& > span {
+			display: block;
 		}
-		& > p + p {
-			margin-block-start: var(--space-xs);
-		}
+	}
+	.intro-details {
+		display: grid;
+		gap: var(--space-xs);
+		margin-block-start: var(--space-l);
 	}
 	.intro-button-navigation {
 		display: flex;
@@ -205,7 +215,7 @@ const featuredBlogPosts = featuredPosts
 			flex-direction: row;
 			align-items: center;
 			justify-content: center;
-			gap: var(--space-2xl);
+			gap: var(--space-xl);
 			& .image {
 				width: clamp(10rem, 18vw, 13rem);
 				height: clamp(10rem, 18vw, 13rem);
@@ -213,7 +223,9 @@ const featuredBlogPosts = featuredPosts
 		}
 		.intro-container {
 			margin-inline: 0;
-			max-width: 30rem;
+		}
+		.intro-lead {
+			font-size: var(--text-size-xl);
 		}
 		.intro-button-navigation {
 			justify-content: flex-start;
